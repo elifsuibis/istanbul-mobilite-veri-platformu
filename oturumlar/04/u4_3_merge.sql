@@ -21,7 +21,7 @@ SELECT r.DATE_TIME::TIMESTAMP AS DATE_TIME,
        parse_filename(filename) AS _kaynak_dosya,
        strptime(left(parse_filename(filename), 16), '%Y-%m-%dT%H-%M') AS _cekim_zamani
 FROM (SELECT unnest(result.records) AS r, filename
-      FROM read_json('veri/api/trafik_1_subat/*.json', filename = true));
+      FROM read_json('veri/api/trafik_*/*.json', filename = true));
 
 -- Adım 2: silver trafik tablosu. Tablo yoksa kurulur, varsa olduğu gibi kalır.
 CREATE TABLE IF NOT EXISTS lake.silver.trafik (
